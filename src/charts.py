@@ -239,7 +239,7 @@ def fig_hourly_reversal(
     polish_fig(
         fig,
         title=f"시간대별 유·무임 반전 패턴 ({day_type_label} 기준)",
-        subtitle="Amber = 낮 비첨두(10~16시) · Teal = 출퇴근 첨두(07~09·18~20시) · 승차 기준",
+        subtitle="주황 = 낮 시간대(10~16시) · 청록 = 출퇴근 시간대(07~09·18~20시) · 2024.01~2026.06 승차 기준",
         height=435,
         hovermode="x unified",
         y_zero=True,
