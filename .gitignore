@@ -1,0 +1,25 @@
+# Large raw public datasets (only processed lightweight CSVs in data/ are committed)
+raw_data/
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Secrets & local environment config
+.env
+.env.*
+.streamlit/secrets.toml
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
