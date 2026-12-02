@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-01 17:45:56",
+  "latest_full_year": 2025,
+  "latest_year": 2026,
+  "latest_year_months_covered": 6,
+  "default_base_fare_krw": 1550,
+  "fare_reference_note": "2025.06.28 서울 지하철 기본운임 1,550원 기준 (구 기준 1,400원)",
+  "hourly_period_desc": "2024-01-01 ~ 2026-06-30 (총 912일 집계)",
+  "hourly_line_scope": "1호선, 2호선, 3호선, 4호선, 5호선, 6호선, 7호선, 8호선 (서울교통공사 관할)",
+  "hourly_passenger_scope": "우대권(무임) vs 유임(일반·청소년·중고생·어린이·외국인, 직원 제외)",
+  "hourly_has_day_type": true,
+  "hourly_staff_excluded_board": 22221147,
+  "hourly_concession_note": "15099330 우대권 승차 합계와 15101985(노인 승하차) 합계가 100% 일치하여, 시간대 무임 통계는 전체 우대권(경로·장애인·유공자 포함) 기준이며 직원 통행은 제외함.",
+  "hourly_station_profile_available": true,
+  "age_band_granularity": "1yr",
+  "pop_year_used": 2026,
+  "pop_year_mapping": {
+    "2024": 2024,
+    "2025": 2025,
+    "2026": 2026
+  },
+  "seoul_senior_age_shares": {
+    "65_to_65": 0.0,
+    "65_to_66": 0.072294,
+    "65_to_67": 0.145534,
+    "65_to_68": 0.212186,
+    "65_to_69": 0.274922,
+    "65_to_70": 0.337392
+  },
+  "station_match_summary": {
+    "total_oa12251_line_stations": 277,
+    "matched_coords": 277,
+    "coord_match_rate_pct": 100.0,
+    "pip_seoul_matched": 261,
+    "address_rescued_seoul": 0,
+    "seoul_stations": 261,
+    "non_seoul_stations": 16,
+    "unmatched_stations": [],
+    "zero_gate_excluded_stations": [
+      "3호선|충무로",
+      "6호선|신내",
+      "6호선|연신내",
+      "7호선|까치울"
+    ]
+  },
+  "sources": [
+    {
+      "id": "ds1",
+      "agency": "서울교통공사 (수송운영처)",
+      "dataset_id": "data.go.kr/15099330",
+      "title": "서울교통공사_1_8호선 역별 일별 시간대별 승객유형별 승하차인원 (월·연별 집계)",
+      "url": "https://www.data.go.kr/data/15099330/fileData.do",
+      "period": "2024-01 ~ 2026-06",
+      "raw_rows": 3960926,
+      "retrieved_at": "2026-12-01"
+    },
+    {
+      "id": "ds2",
+      "agency": "서울교통공사 (수송운영처)",
+      "dataset_id": "data.go.kr/15099330",
+      "title": "서울교통공사_1_8호선 역별 일별 시간대별 승객유형별 승하차인원",
+      "url": "https://www.data.go.kr/data/15099330/fileData.do",
+      "period": "2024-01-01 ~ 2026-06-30 (총 912일 집계)",
+      "raw_rows": 3960926,
+      "retrieved_at": "2026-12-01"
+    },
+    {
+      "id": "ds3",
+      "agency": "국토교통부 / 서울교통공사 / 통계청(KOSTAT)",
+      "dataset_id": "data.go.kr/15013205 + 15044231 + 15081868",
+      "title": "전국도시철도역사정보표준데이터(좌표) · 역주소 · 서울시 25개 자치구 경계 GeoJSON",
+      "url": "https://www.data.go.kr/data/15013205/standard.do",
+      "period": "2026-06-30 기준(25개 자치구 경계 GeoJSON 결합)",
+      "raw_rows": 1099,
+      "retrieved_at": "2026-12-01"
+    },
+    {
+      "id": "ds4",
+      "agency": "행정안전부 (주민등록 인구통계)",
+      "dataset_id": "jumin.mois.go.kr (읍면동 1세별)",
+      "title": "행정안전부 연령별(1세 단위) 주민등록 인구현황 (서울 25개 자치구 집계)",
+      "url": "https://jumin.mois.go.kr/ageStatMonth.do",
+      "period": "2022 ~ 2026",
+      "raw_rows": 18012,
+      "retrieved_at": "2026-12-01"
+    }
+  ]
+}
