@@ -426,7 +426,7 @@ with tab1:
             f"""
             - **승차 기준 통일:** `무임비율 = 무임승차 / (유임승차 + 무임승차) × 100`. 하차 인원을 합산하면 1회 통행이 2배 과대계상되므로 승차만 집계합니다.
             - **직원 통행 제외:** 서울교통공사 직원 통행 `{staff_cnt:,}건` (전체 승차의 약 `{staff_pct:.2f}%`)은 유·무임 분석에서 제외했습니다.
-            - **분석 범위 고정 (서울 25개 구 · 258개 유효역):** 1~8호선 전체 `277개 역` 중 자치구 고령인구 분모가 없는 **서울 외 수도권 16개 역**(미사·하남·광명·성남 등)과 **공동개찰구 승차 0건 4개 역**({zero_gate_txt})을 투명하게 제외했습니다.
+            - **분석 범위 고정 (서울 25개 구 · 258개 유효역):** 1~8호선 전체 `277개 역` 중 자치구 고령인구 분모가 없는 **서울 외 수도권 16개 역**(미사·하남·광명·성남 등)과 **공동개찰구 승차 0건 4개 역**({zero_gate_txt})을 제외했습니다(`7호선 까치울`은 양쪽 중복, 총 19개 역 제외 → 서울 유효 258개 역).
             - **우대권 정의:** 서울교통공사 `우대권`은 65세 이상 경로·장애인·국가유공자 합산 기준입니다.
             """
         )
@@ -759,7 +759,7 @@ with tab3:
         )
 
     st.caption(
-        f"고정 전제: 기본운임 {base_fare_krw:,}원(승차 기준) · 유료화 시 이탈률 {DEFAULT_DROPOUT_RATE_PCT:.0f}% · "
+        f"고정 전제: 현행 기본운임 {base_fare_krw:,}원(승차 기준) · 유료화 시 이탈률 {DEFAULT_DROPOUT_RATE_PCT:.0f}% · "
         f"비노인 우대(장애인·유공자) {DEFAULT_NON_SENIOR_EXEMPT_PCT:.0f}% 제외 · 평일 적용"
     )
 
@@ -857,13 +857,13 @@ with tab3:
         st.markdown(
             f"""
             <div class="editorial-card" style="border-top:3px solid {NAVY};">
-                <div class="editorial-card-badge" style="color:{NAVY};">POLICY TAKEAWAYS</div>
-                <div class="editorial-card-title">🎯 핵심 결론 3줄</div>
+                <div class="editorial-card-badge" style="color:{NAVY};">정책 시사점</div>
+                <div class="editorial-card-title">핵심 결론 3줄</div>
                 <div class="editorial-card-body">
                     <ul>
                         <li><strong>① 낮 집중 반전 → 출퇴근 유료화만으론 한계:</strong> 무임승차의 {mid_s:.1f}%가 낮 10~16시에 몰려 출퇴근 유료화 단독으로는 연 {pa['rev_base']:,.0f}억 원({pa['recovery_pct']:.1f}%)에 그칩니다.</li>
                         <li><strong>② 거점역 쏠림 → 1호선 등 맞춤형 안내·안전 배치:</strong> 고령 주거지 일괄 지원보다 제기동·동묘앞·청량리 등 전통시장·의료 거점역에 승강기·안전 인력을 집중해야 합니다.</li>
-                        <li><strong>③ 혼합안 + 단계적 상향 검토:</strong> 출퇴근 탄력요금과 단계적 연령 상향을 결합한 혼합안({sim_target_age}세 기준 연 {pc['rev_base']:,.0f}억 원)에 중앙정부 PSO 보전을 병행하는 것이 현실적입니다.</li>
+                        <li><strong>③ 혼합안 + 단계적 상향 검토:</strong> 출퇴근 탄력요금과 단계적 연령 상향을 결합한 혼합안({sim_target_age}세 기준 연 {pc['rev_base']:,.0f}억 원)에 중앙정부 재정 지원을 병행하는 것이 현실적입니다.</li>
                     </ul>
                 </div>
             </div>
@@ -874,13 +874,13 @@ with tab3:
         st.markdown(
             f"""
             <div class="editorial-card" style="border-top:3px solid {SLATE_MUTED};">
-                <div class="editorial-card-badge" style="color:{SLATE_MUTED};">LIMITATIONS &amp; NEXT STEPS</div>
-                <div class="editorial-card-title">⚠️ 연구 한계 3가지 &amp; 🚀 향후 보완점 2가지</div>
+                <div class="editorial-card-badge" style="color:{SLATE_MUTED};">한계 및 확장 계획</div>
+                <div class="editorial-card-title">연구 한계 3가지 · 향후 보완점 2가지</div>
                 <div class="editorial-card-body">
                     <strong>연구 한계 (3가지)</strong>
                     <ul>
                         <li><strong>우대권 합산 집계:</strong> 원자료 우대권이 65세+ 노인·장애인·유공자 합산(비노인 18% 가정).</li>
-                        <li><strong>기본운임·이탈률 고정:</strong> 1,550원·이탈률 20% 고정 가정(거리비례·환승정산·소득별 탄력성 미반영).</li>
+                        <li><strong>기본운임·이탈률 고정:</strong> 현행 기본운임 1,550원·이탈률 20% 고정 가정(거리비례·환승정산·소득별 탄력성 미반영).</li>
                         <li><strong>역 주변 시설 미포함:</strong> 자치구 단위 고령비율만 반영해 역 주변 전통시장·병원 수는 미포함.</li>
                     </ul>
                     <strong>향후 보완점 (2가지)</strong>
